@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package tracking;
+
+option go_package = "/proto/gen;proto";
+
+service TrackingService {
+  rpc SendEvents (stream Event) returns (IngestResponse);
+}
+
+message Event {
+  string event_id = 1;
+  string user_id = 2;
+  string event_name = 3;
+  int64 timestamp = 4;
+}
+
+message IngestResponse {
+  int32 total_events = 1;
+  string status = 2;
+}
